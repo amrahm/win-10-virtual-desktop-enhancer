@@ -30,6 +30,7 @@ Mainly you will have to edit some lines in the `settings.ini` file in the main f
         - [Example configuration](#example-configuration-3)
     - [Tray Icon](#tray-icon)
         - [Icon Packs](#icon-packs)
+    - ["Hidden" Desktops](#hidden-desktops)
     - [Old settings migration](#old-settings-migration)
 
 <!-- /TOC -->
@@ -46,6 +47,8 @@ The main settings are found in the `[General]` section of the `settings.ini` fil
 | TaskbarScrollSwitching                         | If scrolling over the taskbar will switch desktops.                                                                | `1`, `0` (Meaning YES and NO respectively) |
 | UseNativePrevNextDesktopSwitchingIfConflicting | Whether to switch between desktops instantly or with the default Windows transition if the shortcuts conflict.     | `1`, `0` (Meaning YES and NO respectively) |
 | DesktopWrapping                                | If going right from the last desktop should take you to the first one and vice-versa.                              | `1`, `0` (Meaning YES and NO respectively) |
+| NumberOfCyclableDesktops                       | Limit Previous/Next (and taskbar scrolling) to desktops 1-N; higher desktops become ["hidden"](#hidden-desktops). `0` cycles all. | The number of desktops to cycle |
+| IconDir                                        | Directory to look for tray icons in (default: `icons/`).                                                           | A valid directory path                     |
 
 ## Custom wallpapers
 
@@ -208,6 +211,7 @@ Each _modifier_ keys' setting can be a combination of the `Ctrl`, `Shift`, `Alt`
 | MoveWindowToDesktop          | Move the current window to another desktop. |
 | MoveWindowAndSwitchToDesktop | Move the current window to another desktop, and switch to it. |
 | NextTenDesktops              | If doing any of the actions above and targeting a specific desktop (ex: Switch to desktop no. 3) it instead targets the desktop that comes 10 desktops after that one (ex: Switch to desktop no. 13 instead of no. 3). Note that this modifier works together with the modifiers above. |
+| SwitchDesktopDir, MoveWindowToDesktopDir, MoveWindowAndSwitchToDesktopDir | Optional: use different modifiers for the PreviousDesktop/NextDesktop keys than for the numbered desktop keys. If empty, the modifier above with the same name (without `Dir`) is used. |
 
 #### Keyboard shortcuts identifier keys
 
@@ -390,7 +394,19 @@ If you click on it the desktop management screen will be displayed.
 
 By default the white text on black background icon pack is set, but more packs are available: to change between them, go into the "icons" folder and extract the ZIP file for the theme you want to use, and replace any existing files if prompted.
 
-To create personalized custom packs, simply create one icon per desktop and name them appropriately (`[desktop number goes here].ico`, ex: `1.ico`, `5.ico`, `99.ico`). If the current desktop does not have an icon for it, the `+.ico` icon is shown instead, so make sure you create that as well for your pack.
+To create personalized custom packs, simply create one icon per desktop and name them appropriately (`[desktop number goes here].ico`, ex: `1.ico`, `5.ico`, `99.ico`). If the current desktop does not have an icon for it, the `+.ico` icon is shown instead, so make sure you create that as well for your pack. Set `IconDir` to use a pack from another folder.
+
+The desktop number is used as the icon name by default, but you can set a custom icon filename (relative to `IconDir`) per desktop in an `[Icons]` section:
+
+```ini
+[Icons]
+1=work.ico
+2=games.ico
+```
+
+## "Hidden" Desktops
+
+By default the previous/next desktop keys (and taskbar scrolling) cycle through all virtual desktops. If you set `NumberOfCyclableDesktops` to e.g. `5`, they only cycle between desktops 1-5. Desktops 6 and up can still be reached with their numbered "switch to desktop" keys or the desktop manager. Pressing "previous" from a hidden desktop goes to the last cyclable one.
 
 ## Old settings migration
 
